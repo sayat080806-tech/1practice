@@ -1,0 +1,131 @@
+import {
+  StyleSheet,
+  Text,
+  View,
+  TextInput,
+  Button,
+  useWindowDimensions,
+  Image,
+} from 'react-native';
+import { useState } from 'react';
+import { Card } from 'react-native-paper';
+
+export default function App() {
+  const { width, height } = useWindowDimensions();
+  const isLandscape = width > height;
+
+  const [a, setA] = useState('');
+  const [b, setB] = useState('');
+  const [sum, setSum] = useState(null);
+
+  const calculateSum = () => {
+    const result = Number(a) + Number(b);
+    setSum(result);
+  };
+
+  return (
+    <View style={styles.container}>
+      <Text style={styles.paragraph}>Екі санның қосындысы</Text>
+
+      {/* Калькулятор суреті */}
+      <Image
+        source={{
+          uri: 'https://cdn-icons-png.flaticon.com/512/3976/3976419.png',
+        }}
+        style={[styles.image, isLandscape && styles.imageLandscape]}
+      />
+
+      {/* Калькулятор Card */}
+      <Card style={[styles.card, isLandscape && styles.cardLandscape]}>
+        <View
+          style={[
+            styles.inputsContainer,
+            isLandscape && styles.inputsLandscape,
+          ]}
+        >
+          <TextInput
+            style={[styles.input, isLandscape && styles.inputLandscape]}
+            placeholder="Бірінші сан"
+            keyboardType="numeric"
+            value={a}
+            onChangeText={setA}
+          />
+
+          <TextInput
+            style={[styles.input, isLandscape && styles.inputLandscape]}
+            placeholder="Екінші сан"
+            keyboardType="numeric"
+            value={b}
+            onChangeText={setB}
+          />
+        </View>
+
+        <Button title="Қосу" onPress={calculateSum} />
+
+        {sum !== null && (
+          <Text style={styles.result}>Нәтиже: {sum}</Text>
+        )}
+      </Card>
+    </View>
+  );
+}
+
+const styles = StyleSheet.create({
+  container: {
+    flex: 1,
+    justifyContent: 'center',
+    backgroundColor: '#ecf0f1',
+    padding: 16,
+  },
+  paragraph: {
+    marginBottom: 16,
+    fontSize: 20,
+    fontWeight: 'bold',
+    textAlign: 'center',
+  },
+  image: {
+    width: '100%',
+    height: 120,
+    resizeMode: 'contain',
+    backgroundColor: '#fff',
+    borderTopLeftRadius: 12,
+    borderTopRightRadius: 12,
+    alignSelf: 'center',
+  },
+  imageLandscape: {
+    width: '80%',
+  },
+  card: {
+    padding: 16,
+    borderTopLeftRadius: 0,
+    borderTopRightRadius: 0,
+  },
+  cardLandscape: {
+    alignSelf: 'center',
+    width: '80%',
+  },
+  inputsContainer: {
+    marginBottom: 10,
+  },
+  inputsLandscape: {
+    flexDirection: 'row',
+    justifyContent: 'space-between',
+  },
+  input: {
+    borderWidth: 1,
+    borderColor: '#ccc',
+    padding: 10,
+    marginBottom: 10,
+    borderRadius: 5,
+  },
+  inputLandscape: {
+    width: '48%',
+    marginBottom: 0,
+  },
+  result: {
+    marginTop: 12,
+    fontSize: 18,
+    textAlign: 'center',
+    fontWeight: 'bold',
+  },
+});
